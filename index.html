@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AKILAN · Hero File #008</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Oswald:wght@400;600;700&family=Comic+Neue:ital,wght@0,700;1,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --black:   #0a0a0f;
+      --panel:   #111118;
+      --card:    #16161f;
+      --border:  #2a2a38;
+      --yellow:  #ffd600;
+      --red:     #e8002d;
+      --blue:    #0057ff;
+      --cyan:    #00e5ff;
+      --white:   #f0f0f5;
+      --muted:   #888899;
+      --radius:  10px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* ── Halftone dot bg ── */
+    body::before {
+      content: '';
+      position: fixed; inset: 0; z-index: 0;
+      background-image: radial-gradient(circle, #ffffff08 1px, transparent 1px);
+      background-size: 22px 22px;
+      pointer-events: none;
+    }
+
+    /* ── Corner lightning bolts ── */
+    body::after {
+      content: '⚡';
+      position: fixed;
+      top: 18px; right: 22px;
+      font-size: 2.2rem;
+      opacity: 0.12;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ── Page ── */
+    .page {
+      position: relative; z-index: 1;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 2.5rem 1.2rem 4rem;
+    }
+
+    /* ══════════ TOP BAR ══════════ */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 2.4rem;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 1rem;
+    }
+    .agency {
+      font-family: 'Bangers', cursive;
+      font-size: 1.1rem;
+      letter-spacing: 0.15em;
+      color: var(--yellow);
+      opacity: 0.6;
+    }
+    .file-no {
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+    .classification {
+      background: var(--red);
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      padding: 4px 10px;
+      border-radius: 4px;
+    }
+
+    /* ══════════ HERO HEADER ══════════ */
+    .hero-header {
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      gap: 1.8rem;
+      margin-bottom: 2.2rem;
+      align-items: center;
+    }
+
+    /* Portrait */
+    .portrait {
+      width: 120px; height: 150px;
+      border-radius: 8px;
+      background: linear-gradient(160deg, #0057ff, #00e5ff);
+      border: 3px solid var(--yellow);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 5rem;
+      box-shadow: 6px 6px 0 var(--yellow);
+      position: relative;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .portrait::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(to bottom, transparent 55%, #0008);
+    }
+
+    /* Hero name block */
+    .hero-name {
+      font-family: 'Bangers', cursive;
+      font-size: 4.5rem;
+      line-height: 0.9;
+      letter-spacing: 0.04em;
+      color: var(--yellow);
+      text-shadow: 4px 4px 0 var(--red), 8px 8px 0 #00000088;
+    }
+    .hero-alias {
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.8rem;
+      color: var(--cyan);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-top: 6px;
+      margin-bottom: 12px;
+    }
+
+    /* Stat pills */
+    .stat-pills {
+      display: flex; flex-wrap: wrap; gap: 6px;
+    }
+    .pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 4px 12px;
+      border-radius: 100px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      border: 1.5px solid;
+    }
+    .pill-blue  { border-color: var(--blue);  color: var(--cyan);   background: #0057ff18; }
+    .pill-red   { border-color: var(--red);   color: #ff6680;       background: #e8002d18; }
+    .pill-gold  { border-color: var(--yellow);color: var(--yellow); background: #ffd60018; }
+
+    /* ══════════ SECTION ══════════ */
+    .section {
+      margin-bottom: 1.8rem;
+    }
+    .section-title {
+      font-family: 'Bangers', cursive;
+      font-size: 1.25rem;
+      letter-spacing: 0.12em;
+      color: var(--yellow);
+      text-transform: uppercase;
+      border-left: 4px solid var(--red);
+      padding-left: 10px;
+      margin-bottom: 1rem;
+      display: flex; align-items: center; gap: 8px;
+    }
+
+    /* ── Grid cards ── */
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+
+    .info-card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem 1.1rem;
+      transition: border-color 0.2s, transform 0.2s;
+      position: relative;
+      overflow: hidden;
+    }
+    .info-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--blue), var(--cyan));
+    }
+    .info-card:hover { border-color: var(--cyan); transform: translateY(-3px); }
+
+    .info-card.red::before   { background: linear-gradient(90deg, var(--red), #ff6680); }
+    .info-card.gold::before  { background: linear-gradient(90deg, var(--yellow), #ffaa00); }
+    .info-card.green::before { background: linear-gradient(90deg, #00c853, #69f0ae); }
+
+    .card-icon { font-size: 1.6rem; margin-bottom: 4px; display: block; }
+    .card-title { font-family: 'Oswald', sans-serif; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+    .card-val   { font-size: 0.92rem; font-weight: 600; color: var(--white); line-height: 1.4; }
+
+    /* ── Superpower bars ── */
+    .power-list { display: flex; flex-direction: column; gap: 12px; }
+    .power-row  { display: flex; flex-direction: column; gap: 5px; }
+    .power-meta { display: flex; justify-content: space-between; align-items: center; }
+    .power-name { font-size: 0.85rem; font-weight: 600; }
+    .power-lvl  { font-family: 'Oswald', sans-serif; font-size: 0.72rem; color: var(--muted); letter-spacing: 0.1em; }
+    .bar-track  { height: 8px; background: var(--border); border-radius: 100px; overflow: hidden; }
+    .bar-fill   { height: 100%; border-radius: 100px; animation: growBar 1.2s cubic-bezier(0.34,1.3,0.64,1) both; }
+    @keyframes growBar { from { width: 0 !important; } }
+    .bar-blue   { background: linear-gradient(90deg, var(--blue), var(--cyan)); }
+    .bar-gold   { background: linear-gradient(90deg, #ff8c00, var(--yellow)); }
+    .bar-red    { background: linear-gradient(90deg, var(--red), #ff6680); }
+    .bar-green  { background: linear-gradient(90deg, #00c853, #69f0ae); }
+    .bar-purple { background: linear-gradient(90deg, #7c4dff, #e040fb); }
+
+    /* ── Danger alert ── */
+    .danger-box {
+      background: #1a0008;
+      border: 2px solid var(--red);
+      border-radius: var(--radius);
+      padding: 1rem 1.2rem;
+      display: flex; gap: 12px; align-items: flex-start;
+    }
+    .danger-icon { font-size: 1.8rem; flex-shrink: 0; animation: wiggle 1s ease-in-out infinite; }
+    @keyframes wiggle {
+      0%,100% { transform: rotate(-5deg); }
+      50%      { transform: rotate(5deg); }
+    }
+    .danger-title { font-family: 'Oswald', sans-serif; font-size: 0.75rem; font-weight: 700; color: var(--red); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 4px; }
+    .danger-text  { font-size: 0.84rem; line-height: 1.6; color: #ffaaaa; }
+    .danger-text strong { color: white; }
+
+    /* ── Known weakness ── */
+    .weakness-box {
+      background: #0d0d00;
+      border: 2px solid var(--yellow);
+      border-radius: var(--radius);
+      padding: 1rem 1.2rem;
+      display: flex; gap: 12px; align-items: flex-start;
+    }
+    .weakness-text { font-size: 0.84rem; line-height: 1.6; color: #ffeeaa; }
+    .weakness-text strong { color: var(--yellow); }
+
+    /* ── Now playing ── */
+    .now-playing {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem 1.2rem;
+      display: flex; align-items: center; gap: 1rem;
+    }
+    .vinyl {
+      width: 48px; height: 48px; border-radius: 50%; flex-shrink: 0;
+      background: conic-gradient(#111 0deg 30deg, #ffd600 30deg 60deg, #111 60deg 120deg, #0057ff 120deg 180deg, #111 180deg 240deg, #e8002d 240deg 300deg, #111 300deg 360deg);
+      box-shadow: 0 0 16px #ffd60066;
+      animation: spin 3s linear infinite;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .vinyl::after { content:''; width:12px;height:12px;border-radius:50%;background:#0a0a0f; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .np-label { font-family: 'Oswald', sans-serif; font-size: 0.65rem; letter-spacing: 0.15em; color: var(--muted); text-transform: uppercase; margin-bottom: 3px; }
+    .np-title { font-family: 'Bangers', cursive; font-size: 1.4rem; letter-spacing: 0.06em; color: var(--yellow); }
+    .np-artist{ font-size: 0.76rem; color: var(--muted); margin-top: 2px; }
+
+    /* ── Podcast card ── */
+    .podcast-card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem 1.2rem;
+      display: flex; align-items: center; gap: 1rem;
+    }
+    .mic-icon { font-size: 2.2rem; flex-shrink: 0; }
+    .pod-label { font-family: 'Oswald', sans-serif; font-size: 0.65rem; letter-spacing: 0.15em; color: var(--muted); text-transform: uppercase; margin-bottom: 3px; }
+    .pod-title { font-size: 0.95rem; font-weight: 700; color: var(--white); }
+    .pod-sub   { font-size: 0.76rem; color: var(--muted); margin-top: 2px; }
+    .pod-badge { display: inline-block; background: #00c85322; border: 1px solid #00c853; color: #69f0ae; font-size: 0.65rem; font-family: 'Oswald', sans-serif; letter-spacing: 0.1em; padding: 2px 8px; border-radius: 100px; margin-top: 5px; }
+
+    /* ── Comic quote ── */
+    .comic-quote {
+      font-family: 'Comic Neue', cursive;
+      font-style: italic;
+      font-size: 0.95rem;
+      line-height: 1.65;
+      color: #ccc;
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.1rem 1.3rem;
+      position: relative;
+    }
+    .comic-quote::before {
+      content: '"';
+      font-size: 4rem;
+      line-height: 0;
+      color: var(--blue);
+      opacity: 0.4;
+      position: absolute;
+      top: 24px; left: 14px;
+      font-family: serif;
+    }
+    .comic-quote p { padding-left: 1.6rem; }
+    .comic-quote em { color: var(--cyan); font-style: normal; }
+
+    /* ── Family ── */
+    .family-links { display: flex; gap: 10px; }
+    .fam-link {
+      flex: 1;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 4px;
+      padding: 12px;
+      border-radius: var(--radius);
+      text-decoration: none;
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border: 1.5px solid;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .fam-link:hover { transform: translateY(-4px); box-shadow: 0 8px 24px #0006; }
+    .fam-link .fam-icon { font-size: 1.6rem; }
+    .link-dad { border-color: var(--blue); color: var(--cyan); background: #0057ff12; }
+    .link-sis { border-color: #ff6b6b; color: #ffaaaa; background: #ff6b6b12; }
+    .link-sis span { font-size: 0.65rem; color: var(--red); font-style: italic; }
+
+    /* ── Divider ── */
+    .divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 1.6rem 0;
+    }
+
+    /* ── Footer ── */
+    footer {
+      text-align: center;
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-top: 3rem;
+      border-top: 1px solid var(--border);
+      padding-top: 1.2rem;
+    }
+    footer a { color: var(--yellow); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+
+    /* ── Flicker animation on name ── */
+    .hero-name { animation: flicker 6s infinite; }
+    @keyframes flicker {
+      0%,95%,100% { opacity: 1; text-shadow: 4px 4px 0 var(--red), 8px 8px 0 #00000088; }
+      96%          { opacity: 0.85; text-shadow: none; }
+      97%          { opacity: 1; text-shadow: 4px 4px 0 var(--red); }
+      98%          { opacity: 0.9; }
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 520px) {
+      .hero-header { grid-template-columns: 90px 1fr; gap: 1.1rem; }
+      .hero-name { font-size: 3.2rem; }
+      .portrait { width: 90px; height: 112px; font-size: 3.5rem; }
+      .grid-3 { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 380px) {
+      .grid-2 { grid-template-columns: 1fr; }
+      .family-links { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="page">
+
+  <!-- ══ TOP BAR ══ -->
+  <div class="topbar">
+    <div class="agency">⚡ A.V.E.N.G.E.R.S  ACADEMY</div>
+    <div>
+      <div class="file-no">Hero File #008 · Age Division</div>
+    </div>
+    <div class="classification">TOP SECRET</div>
+  </div>
+
+
+  <!-- ══ HERO HEADER ══ -->
+  <div class="hero-header">
+    <div class="portrait">🦸</div>
+    <div>
+      <div class="hero-alias">⚡ The Unstoppable · Agent A</div>
+      <div class="hero-name">AKILAN</div>
+      <div class="stat-pills" style="margin-top:14px">
+        <span class="pill pill-gold">🎂 Age 8</span>
+        <span class="pill pill-blue">🏊 Swimmer</span>
+        <span class="pill pill-red">🏸 Shuttler</span>
+        <span class="pill pill-gold">🎨 Artist</span>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider" />
+
+
+  <!-- ══ ORIGIN STORY ══ -->
+  <div class="section">
+    <div class="section-title">📜 Origin Story</div>
+    <div class="comic-quote">
+      <p>
+        By day, I'm an ordinary 8-year-old. By night, I'm an extraordinary 8-year-old
+        listening to <a href="https://kadhaiosai.com"><em>Kadhai Osai</em></a>. I swim. I smash shuttlecocks. I draw things.
+        I build things. I watch <em>Paw Patrol</em> for the 47th time.
+        The only thing that can bring me to my knees?
+        Four dreaded words: <em>"Come to study, da."</em>
+      </p>
+    </div>
+  </div>
+
+
+  <!-- ══ SUPERPOWERS ══ -->
+  <div class="section">
+    <div class="section-title">⚡ Superpower Stats</div>
+    <div class="power-list">
+
+      <div class="power-row">
+        <div class="power-meta">
+          <span class="power-name">🏊 Swimming</span>
+          <span class="power-lvl">ELITE</span>
+        </div>
+        <div class="bar-track"><div class="bar-fill bar-blue" style="width:92%"></div></div>
+      </div>
+
+      <div class="power-row">
+        <div class="power-meta">
+          <span class="power-name">🏸 Badminton Smash</span>
+          <span class="power-lvl">ADVANCED</span>
+        </div>
+        <div class="bar-track"><div class="bar-fill bar-gold" style="width:80%"></div></div>
+      </div>
+
+      <div class="power-row">
+        <div class="power-meta">
+          <span class="power-name">🎨 Drawing & Crafts</span>
+          <span class="power-lvl">GIFTED</span>
+        </div>
+        <div class="bar-track"><div class="bar-fill bar-purple" style="width:88%"></div></div>
+      </div>
+
+      <div class="power-row">
+        <div class="power-meta">
+          <span class="power-name">😴 Falling Asleep to Podcasts</span>
+          <span class="power-lvl">LEGENDARY</span>
+        </div>
+        <div class="bar-track"><div class="bar-fill bar-green" style="width:100%"></div></div>
+      </div>
+
+      <div class="power-row">
+        <div class="power-meta">
+          <span class="power-name">📚 Going to Study</span>
+          <span class="power-lvl">…LOCKED</span>
+        </div>
+        <div class="bar-track"><div class="bar-fill bar-red" style="width:4%"></div></div>
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- ══ INTEL ══ -->
+  <div class="section">
+    <div class="section-title">🗂 Field Intel</div>
+    <div class="grid-3">
+
+      <div class="info-card green">
+        <span class="card-icon">🏸</span>
+        <div class="card-title">Primary Sport</div>
+        <div class="card-val">Shuttle Badminton — the smash is real</div>
+      </div>
+
+      <div class="info-card gold">
+        <span class="card-icon">🏊</span>
+        <div class="card-title">Secondary Sport</div>
+        <div class="card-val">Swimming — fast like a fish, cooler than one</div>
+      </div>
+
+      <div class="info-card">
+        <span class="card-icon">🎨</span>
+        <div class="card-title">Off-Duty Activity</div>
+        <div class="card-val">Drawing, crafts — hands never idle</div>
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- ══ NOW PLAYING ══ -->
+  <div class="section">
+    <div class="section-title">🎵 Current Soundtrack</div>
+    <div class="now-playing">
+      <div class="vinyl"></div>
+      <div>
+        <div class="np-label">▶ Now Spinning</div>
+        <div class="np-title">Jananayagan (2026)</div>
+        <div class="np-artist">Current favourite album · subject to change without notice, as always 🎶</div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ══ BEDTIME PODCAST ══ -->
+  <div class="section">
+    <div class="section-title">🎙️ Classified Sleep Protocol</div>
+    <div class="podcast-card">
+      <div class="mic-icon">🎙️</div>
+      <div>
+        <div class="pod-label">Required Before Sleep · Non-Negotiable</div>
+        <div class="pod-title">Kadhai Osai</div>
+        <div class="pod-sub">by Deepika Arun — the only lullaby that works</div>
+        <div class="pod-badge">● LIVE · Playing every night</div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ══ NOW WATCHING ══ -->
+  <div class="section">
+    <div class="section-title">🎬 Current Mission (Cinema Division)</div>
+    <div class="grid-2">
+
+      <div class="info-card">
+        <span class="card-icon">🐾</span>
+        <div class="card-title">Now Watching (on loop)</div>
+        <div class="card-val">Paw Patrol<br /><span style="font-size:0.72rem;color:var(--muted)">Current obsession · may change anytime</span></div>
+      </div>
+
+      <div class="info-card red">
+        <span class="card-icon">🦸</span>
+        <div class="card-title">Permanent Loyalty</div>
+        <div class="card-val">Superheroes — always. Forever. No debate.</div>
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- ══ THREAT ALERT ══ -->
+  <div class="section">
+    <div class="section-title">🚨 Known Threats & Weaknesses</div>
+
+    <div class="danger-box" style="margin-bottom:10px">
+      <div class="danger-icon">😱</div>
+      <div>
+        <div class="danger-title">⚠ Threat Level: EXTREME — The Tiny Menace</div>
+        <div class="danger-text">
+          Agent Akilan is in a constant state of <strong>high alert</strong> around his 3-year-old sister Mahima.
+          The moment she picks up <em>any object</em> — a spoon, a toy, a shoe, a concept —
+          it may be <strong>launched at full velocity in his direction</strong> with zero warning and zero remorse.
+          There is no safe distance. There is no safe room.
+          She is the one villain no superhero training prepared him for.
+        </div>
+      </div>
+    </div>
+
+    <div class="weakness-box">
+      <div class="danger-icon" style="animation:none;font-size:1.5rem">📢</div>
+      <div>
+        <div class="danger-title" style="color:var(--yellow)">Kryptonite Phrase (DO NOT SAY)</div>
+        <div class="weakness-text">
+          The four words — <strong>"Come to study, da"</strong> — immediately trigger
+          a hero shutdown. Symptoms include sudden stomach aches, extreme tiredness,
+          urgent need to watch Paw Patrol, and total memory loss of what studying means.
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ══ FAMILY ALLIES ══ -->
+  <div class="section">
+    <div class="section-title">👨‍👩‍👧‍👦 Known Allies</div>
+    <div class="family-links">
+
+      <a class="fam-link link-dad" href="https://vakarthik.com" target="_blank" rel="noopener">
+        <span class="fam-icon">👨‍💻</span>
+        <span>Appa</span>
+        <span style="font-size:0.65rem;color:var(--muted)">vakarthik.com</span>
+      </a>
+
+      <a class="fam-link link-sis" href="https://mahima.xyz" target="_blank" rel="noopener">
+        <span class="fam-icon">👧</span>
+        <span>Mahima</span>
+        <span>mahima.xyz</span>
+        <span>⚠ Caution: throws things</span>
+      </a>
+
+    </div>
+  </div>
+
+
+  <!-- ══ FOOTER ══ -->
+  <footer>
+    <p>⚡ <strong>AKILAN</strong> · Hero File #008 · Age 8 · <a href="https://akilan.xyz">akilan.xyz</a></p>
+    <p style="margin-top:5px;opacity:0.5">
+      Interests, movies &amp; music subject to change at any time · Threat level from sister: always maximum
+    </p>
+  </footer>
+
+</div>
+
+</body>
+</html>
